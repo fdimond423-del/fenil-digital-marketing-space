@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fdimond423-del.github.io/fenil-digital-marketing-space/sitemap.xml
