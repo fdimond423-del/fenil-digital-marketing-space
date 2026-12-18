@@ -1,0 +1,11 @@
+{
+  "name": "fenil-digital-marketing-space",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "validate": "node src/validate.mjs",
+    "start": "node src/server.mjs 4173"
+  }
+}

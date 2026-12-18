@@ -6,7 +6,9 @@ const brand = 'Fenil Digital Marketing'
 const founder = 'Fenil Limbachiya'
 const phone = '+91 82000 95497'
 const email = 'fdimond423@gmail.com'
-const url = 'https://fdimond423-del.github.io/fenil-digital-marketing-space'
+const url = process.env.VERCEL
+  ? 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'fenil-digital-marketing.vercel.app')
+  : 'https://fdimond423-del.github.io/fenil-digital-marketing-space'
 const path = (s) => (s.slug ? '/' + s.slug + '/' : '/')
 const baseFor = (home) => (home ? './' : '../')
 const group = (g) => catalog.filter((s) => s.group === g)
@@ -361,7 +363,7 @@ fs.writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + url +
 fs.writeFileSync('dist/.nojekyll', '')
 fs.writeFileSync(
   'dist/404.html',
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit Not Found | ${brand}</title><style>html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;text-align:center}.box{max-width:460px;padding:32px}.k{color:#ff7714;font:400 12px/1 monospace;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:14px 0}p{color:#b4b4bd;line-height:1.6}a{display:inline-block;margin-top:22px;padding:14px 28px;border-radius:999px;background:#ff7714;color:#000;font-weight:700;text-decoration:none}</style></head><body><div class="box"><div class="k">404 · Off Course</div><h1>Sector not found.</h1><p>Return to the Fenil Digital Marketing mission hub to explore our 26 interactive services.</p><a id="home-link" href="/fenil-digital-marketing-space/">Return to Mission Hub</a></div><script>if(location.hostname==='127.0.0.1'||location.hostname==='localhost')document.getElementById('home-link').href='/';</script></body></html>`
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit Not Found | ${brand}</title><style>html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;text-align:center}.box{max-width:460px;padding:32px}.k{color:#ff7714;font:400 12px/1 monospace;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:14px 0}p{color:#b4b4bd;line-height:1.6}a{display:inline-block;margin-top:22px;padding:14px 28px;border-radius:999px;background:#ff7714;color:#000;font-weight:700;text-decoration:none}</style></head><body><div class="box"><div class="k">404 · Off Course</div><h1>Sector not found.</h1><p>Return to the Fenil Digital Marketing mission hub to explore our 26 interactive services.</p><a id="home-link" href="/">Return to Mission Hub</a></div><script>if(location.pathname.indexOf('/fenil-digital-marketing-space')===0)document.getElementById('home-link').href='/fenil-digital-marketing-space/';</script></body></html>`
 )
 fs.writeFileSync(
   'dist/assets/icon.svg',
